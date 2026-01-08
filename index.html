@@ -3,108 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BunyTools | Hızlı İndirme Merkezi</title>
+    <title>BunyTools | Resmi Arşiv</title>
     <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #0f172a;
-            color: #f8fafc;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
+        :root { --primary: #38bdf8; --bg: #0f172a; --card: #1e293b; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: #f8fafc; margin: 0; padding: 20px; display: flex; justify-content: center; }
+        .container { width: 100%; max-width: 450px; animation: fadeIn 0.8s ease-out; }
+        
+        .header { text-align: center; padding: 30px 0; }
+        .header h1 { font-size: 3rem; margin: 0; color: var(--primary); text-shadow: 0 0 20px rgba(56, 189, 248, 0.3); }
+        .header p { color: #94a3b8; font-size: 0.9rem; margin-top: 10px; line-height: 1.5; }
+
+        .card { background: var(--card); padding: 25px; border-radius: 25px; border: 1px solid #334155; margin-bottom: 20px; position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .app-header { display: flex; align-items: center; margin-bottom: 15px; }
+        .app-icon { font-size: 40px; margin-right: 15px; }
+        .app-title { font-size: 1.4rem; font-weight: bold; color: #fff; }
+        
+        .description-list { text-align: left; font-size: 0.85rem; color: #94a3b8; margin: 15px 0; padding-left: 20px; }
+        .description-list li { margin-bottom: 5px; }
+
+        .btn { display: block; text-decoration: none; padding: 15px; border-radius: 15px; font-weight: bold; text-align: center; transition: 0.3s; margin-top: 10px; }
+        .btn-main { background: linear-gradient(135deg, #38bdf8, #2563eb); color: white; box-shadow: 0 8px 15px rgba(37, 99, 235, 0.2); font-size: 1.1rem; }
+        .btn-main:hover { transform: translateY(-3px); box-shadow: 0 12px 20px rgba(37, 99, 235, 0.4); }
+        
+        .btn-telegram { background: #24A1DE; color: white; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .btn-telegram:hover { background: #1e87bb; transform: scale(1.02); }
+
+        .footer { text-align: center; color: #475569; font-size: 0.8rem; margin-top: 30px; line-height: 1.6; border-top: 1px solid #334155; padding-top: 20px; }
+        .footer b { color: #38bdf8; }
+        
+        /* TELİF VE YASAL UYARI KUTUSU */
+        .copyright-box { 
+            background: rgba(239, 68, 68, 0.15); 
+            color: #f87171; 
+            padding: 15px; 
+            border-radius: 15px; 
+            font-size: 0.75rem; 
+            margin-top: 20px; 
+            border: 2px solid #ef4444;
+            text-align: left;
         }
-        .container {
-            background: #1e293b;
-            padding: 2.5rem;
-            border-radius: 30px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
-            text-align: center;
-            width: 100%;
-            max-width: 400px;
-            border: 1px solid #334155;
-        }
-        h1 {
-            color: #38bdf8;
-            margin-bottom: 0.5rem;
-            font-size: 2.5rem;
-            letter-spacing: -1px;
-        }
-        .subtitle {
-            color: #94a3b8;
-            margin-bottom: 2rem;
-            font-size: 0.9rem;
-        }
-        .card {
-            background: #0f172a;
-            padding: 2rem;
-            border-radius: 20px;
-            border: 1px solid #334155;
-            transition: 0.3s;
-        }
-        .card:hover {
-            border-color: #38bdf8;
-        }
-        .app-name {
-            font-size: 1.4rem;
-            font-weight: bold;
-            margin-bottom: 10px;
-            display: block;
-            color: #fff;
-        }
-        .badge {
-            background: #064e3b;
-            color: #4ade80;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: bold;
-            text-transform: uppercase;
-        }
-        /* MEGA İNDİR BUTONU */
-        .download-btn {
-            display: block;
-            background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
-            color: white;
-            text-decoration: none;
-            padding: 1.2rem;
-            border-radius: 15px;
-            font-weight: 800;
-            font-size: 1.2rem;
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            margin-top: 1.5rem;
-            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
-        }
-        .download-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 15px 25px rgba(37, 99, 235, 0.4);
-        }
-        .footer {
-            margin-top: 2rem;
-            font-size: 0.8rem;
-            color: #475569;
-        }
-        .footer b { color: #64748b; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>BunyTools</h1>
-    <p class="subtitle">Güvenli ve Reklamsız Premium Arşiv</p>
+    <div class="header">
+        <h1>BunyTools</h1>
+        <p>BunyCR güvencesiyle, sadece en temiz ve çalışan modlu uygulamalar burada toplanır.</p>
+    </div>
 
     <div class="card">
-        <span class="badge">Sürüm v1.0 Aktif</span>
-        <span class="app-name">📺 BunyTube Premium</span>
-        <p style="font-size: 0.85rem; color: #94a3b8;">Arka planda çalma ve reklamsız izleme aktif edildi.</p>
+        <div class="app-header">
+            <div class="app-icon">📺</div>
+            <div>
+                <div class="app-title">BunyTube Premium</div>
+                <small style="color: #4ade80; font-weight: bold;">● SÜRÜM v1.0 AKTİF</small>
+            </div>
+        </div>
+
+        <p style="font-size: 0.85rem; color: #94a3b8; text-align: left; line-height: 1.4;">
+            YouTube izleme deneyiminizi kısıtlamalardan arındırın. Sade, hızlı ve etkili modlu sürüm.
+        </p>
+
+        <ul class="description-list">
+            <li>✅ Tüm Reklamlar Devre Dışı Bırakıldı</li>
+            <li>✅ 4K Ultra HD Görüntü Kalitesi Desteği</li>
+            <li>✅ Tam Ekran & Genişletilmiş Modlar</li>
+            <li>✅ Orijinal Arayüz ve Hızlı Kullanım</li>
+        </ul>
         
-        <a href="https://www.mediafire.com/file/ldqgvb497uh8b5k/BunyTube.apk/file" class="download-btn">🚀 ŞİMDİ İNDİR</a>
+        <a href="https://www.mediafire.com/file/ldqgvb497uh8b5k/BunyTube.apk/file" class="btn btn-main">🚀 ŞİMDİ İNDİR</a>
+    </div>
+
+    <div class="card" style="border-color: #24a1de66; background: rgba(36, 161, 222, 0.05);">
+        <p style="margin: 0 0 15px 0; text-align: center; font-weight: bold;">Yeni Uygulamalar İçin Takip Et!</p>
+        <a href="https://t.me/bunytools" class="btn btn-telegram">
+            <span>📢</span> Resmi Telegram Kanalımız
+        </a>
     </div>
 
     <div class="footer">
-        <b>Shadow Dev</b> tarafından sağlandı. <br> 2026 © Tüm Hakları Saklıdır.
+        © 2026 <b>BunyTools</b> | Tüm Hakları Saklıdır.<br>
+        Sistem Yönetimi: <b>BunyCR</b>
+        
+        <div class="copyright-box">
+            <b>🔴 YASAL UYARI VE TELİF HAKKI:</b><br>
+            Bu sitenin tasarımı, kod yapısı ve içeriği <b>BunyCR</b> tarafından tescillenmiştir. İçeriğin izinsiz kopyalanması, üzerinde değişiklik yapılması veya kaynak gösterilmeden başka platformlarda dağıtılması kesinlikle yasaktır. Olası bir ihlal durumunda yasal telif hakları çerçevesinde işlem başlatılacaktır.
+        </div>
     </div>
 </div>
 
